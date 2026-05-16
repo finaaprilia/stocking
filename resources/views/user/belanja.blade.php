@@ -101,9 +101,6 @@
             </div>
         </div>
         <div class="flex items-center space-x-6">
-            <button class="relative">
-                <img alt="Notification Icon" class="w-6 h-6" src="{{ asset('img/Notifikasi.png') }}"/>
-            </button>
             <div class="w-10 h-10 rounded-full bg-[#00DBFF] flex items-center justify-center text-white font-bold border border-white shadow-sm">
                 S </div>
         </div>

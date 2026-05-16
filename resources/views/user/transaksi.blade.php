@@ -90,7 +90,6 @@
                 </div>
             </div>
             <div class="flex items-center space-x-6">
-                <img alt="Notification Icon" class="w-6 h-6" src="{{ asset('img/Notifikasi.png') }}"/>
                 <div class="w-10 h-10 rounded-full bg-[#00DBFF] flex items-center justify-center text-white font-bold border border-white shadow-sm">
                     {{ strtoupper(substr(auth()->user()->username ?? 'U', 0, 1)) }}
                 </div>
