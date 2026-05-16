@@ -68,7 +68,7 @@
     <div class="p-6">
         <img alt="STOCKING Logo" class="h-8" src="{{ asset('img/STOCKING.png') }}"/>
     </div>
-    
+
     <nav class="flex-1 px-4 mt-4 space-y-2">
         <a href="{{ url('/admin/dashboard') }}" 
            class="flex items-center px-4 py-2 rounded-lg font-semibold transition-all duration-200 
@@ -113,11 +113,6 @@
                 </div>
             </div>
         </div>
-
-        <div class="flex items-center space-x-6">
-            <button class="relative">
-                <img alt="Notification Icon" class="w-6 h-6" src="{{ asset('img/Notifikasi.png') }}"/>
-            </button>
 
         <div class="flex items-center space-x-6">
             <div class="w-10 h-10 rounded-full bg-[#00DBFF] flex items-center justify-center text-white font-bold border border-white shadow-sm">

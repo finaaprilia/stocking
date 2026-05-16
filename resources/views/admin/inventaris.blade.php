@@ -90,7 +90,7 @@
     }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden bg-white" x-data="{ openModal: false, openCategoryModal: false }">
+<body class="flex h-screen overflow-hidden bg-white" x-data="{ openModal: false, openCategoryModal: false, openEdit: false }">
 
 <aside class="w-64 border-r border-stocking-border flex flex-col bg-white">
     <div class="p-6">
@@ -145,18 +145,14 @@
                 </div>
             </div>
         </div>
-        <div class="flex items-center space-x-6">
-            <button class="relative">
-                <img alt="Notification Icon" class="w-6 h-6" src="{{ asset('img/Notifikasi.png') }}"/>
-            </button>
-            
-        <div class="w-10 h-10 rounded-full bg-[#00DBFF] flex items-center justify-center text-white font-bold border border-white shadow-sm">
-            @if(Auth::check())
-                {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
-            @else
-                A
-            @endif
-        </div>
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-[#00DBFF] flex items-center justify-center text-white font-bold border border-white shadow-sm">
+                @if(Auth::check())
+                    {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
+                @else
+                    A
+                @endif
+            </div>
         </div>
     </header>
 
@@ -168,7 +164,7 @@
             </div>
             
             <div class="flex items-center space-x-3">
-                <button id="btn-edit" class="hidden items-center text-white px-6 py-2 rounded-lg text-sm font-bold shadow-md transition-all font-sans" 
+                <button id="btn-edit" @click="openEdit = true" class="hidden items-center text-white px-6 py-2 rounded-lg text-sm font-bold shadow-md transition-all font-sans" 
                     style="background: linear-gradient(66.3deg, #623400 0%, #C86B00 100%);">
                     Edit
                 </button>
@@ -472,6 +468,81 @@
         }
     });
 </script>
+
+<div x-show="openEdit" 
+     @click.self="openEdit = false"
+     class="fixed inset-0 z-[999] flex items-center justify-center bg-black bg-opacity-50"
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     style="display: none;">
+     
+    <div class="relative w-full max-w-lg p-6 bg-white rounded-xl shadow-lg">
+        <div class="flex items-center justify-between pb-3 border-b border-stocking-border">
+            <h3 class="text-xl font-bold text-gray-950">Edit Data Bahan Baku</h3>
+            <button @click="openEdit = false" class="text-gray-400 hover:text-gray-650 font-bold text-xl transition-colors">&times;</button>
+        </div>
+
+        <form action="#" method="POST" class="space-y-4 mt-4">
+            @csrf
+            @method('PUT')
+            
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Bahan Baku</label>
+                <input type="text" name="nama" class="w-full px-3 py-2 border border-stocking-border rounded-lg text-sm outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600" placeholder="Masukkan nama bahan..." required>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Kategori</label>
+                <select name="kategori" class="w-full px-3 py-2 border border-stocking-border rounded-lg text-sm outline-none bg-white focus:border-amber-600 focus:ring-1 focus:ring-amber-600" required>
+                    <option value="" disabled selected>Pilih Kategori</option>
+                    <option value="Bahan Kering">Bahan Kering</option>
+                    <option value="Bumbu">Bumbu</option>
+                    <option value="Nabati">Nabati</option>
+                    <option value="Hewani">Hewani</option>
+                    <option value="Bahan Masak Frozen Food">Bahan Masak Frozen Food</option>
+                    <option value="Instan">Instan</option>
+                    <option value="Minuman">Minuman</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Stok</label>
+                    <input type="number" name="stok" class="w-full px-3 py-2 border border-stocking-border rounded-lg text-sm outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600" placeholder="0" min="0" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Min. Stok</label>
+                    <input type="number" name="min_stok" class="w-full px-3 py-2 border border-stocking-border rounded-lg text-sm outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600" placeholder="0" min="0" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Harga (Rp)</label>
+                <div class="relative rounded-lg shadow-sm">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="text-gray-500 text-sm">Rp</span>
+                    </div>
+                    <input type="number" name="harga" class="w-full pl-9 pr-3 py-2 border border-stocking-border rounded-lg text-sm outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600" placeholder="0" min="0" required>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-3 pt-3 border-t border-stocking-border mt-6">
+                <button type="button" @click="openEdit = false" class="px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors">
+                    Batal
+                </button>
+                <button type="submit" class="px-5 py-2 text-white text-sm font-medium rounded-lg transition-all shadow-sm hover:opacity-90" 
+                    style="background: linear-gradient(66.3deg, #623400 0%, #C86B00 100%);">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <div id="logoutModal" style="display: none; position: fixed; inset: 0; z-index: 9999; align-items: center; justify-content: center; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(4px);">
     <div class="bg-[#EDEDED] rounded-[20px] p-10 shadow-2xl max-w-sm w-full mx-4 text-center font-sans">
